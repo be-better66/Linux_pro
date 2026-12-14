@@ -5,3 +5,8 @@ out/
 *.a
 *.tar.gz
 logs/
+
+# 运行时缓存与本地密钥（不要提交）
+res/cache/
+res/car/api.cfg
+tools/*.local

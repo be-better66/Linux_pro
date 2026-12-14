@@ -1,0 +1,15 @@
+============================================================
+Time  2012/12/01 12:00:02 524 
+============================================================
+[2012/12/01 12:00:02 551] grm_lex    264  SYS_MSG_LOAD  
+[2012/12/01 12:00:02 564] grm_lex    281  SYS_MSG_REGCB  
+[2012/12/01 12:00:02 579] grm_lex    267  SYS_MSG_UNLOAD  
+[2012/12/01 12:00:02 599] grm_lex    281  SYS_MSG_REGCB  
+[2012/12/01 12:00:02 613] grm_lex    251  ISR_MSG_BUILDGRAMMAR  
+[2012/12/01 12:00:02 617] grm_lex    100  grm_type :  bnf  
+[2012/12/01 12:00:02 621] grm_lex    106  engine_type  :  local  
+[2012/12/01 12:00:02 625] grm_lex    106  asr_res_path  :  fo|res/asr/common.jet  
+[2012/12/01 12:00:02 629] grm_lex    106  sample_rate  :  16000  
+[2012/12/01 12:00:02 632] grm_lex    106  grm_build_path  :  res/asr/GrmBuilld  
+[2012/12/01 12:00:02 681] grm_lex    254  ISR_MSG_BUILDGRAMMAR ret =  0  
+[2012/12/01 12:00:03 204] grm_lex    71   0  cmd  

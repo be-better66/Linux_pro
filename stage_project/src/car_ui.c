@@ -297,7 +297,8 @@ void car_draw_status(void)
 
     ui_text_center(480, 12, 18, ui_page_title(g_car.page), t->sub);
 
-    snprintf(buf, sizeof(buf), "%dC", g_car.cfg.temperature);
+    snprintf(buf, sizeof(buf), "%dC",
+             g_car.weather.valid ? g_car.weather.temp : g_car.cfg.temperature);
     text_draw(590, 12, 16, buf, t->text);
 
     snprintf(buf, sizeof(buf), "VOL %d", g_car.cfg.volume);

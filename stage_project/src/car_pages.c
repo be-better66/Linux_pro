@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #define PI 3.14159265358979323846f
 
@@ -40,9 +41,42 @@ static void home_card(int x, int y, const bmp_image_t *icon, int have,
     ui_text_right(x + HOME_W - 16, y + 60, 20, ">", t->accent);
 }
 
+static void home_weather_card(int x, int y)
+{
+    const car_theme_t *t = car_theme();
+    char line[64];
+
+    ui_card(x, y, HOME_W, HOME_H, 16, t->card, t->line);
+    ui_draw_icon(x + 12, y + 27, 96, NULL, 0, "天", t->accent, t->card_hi);
+    text_draw(x + 116, y + 28, 22, "天气", t->text);
+
+    if (g_car.weather.valid) {
+        snprintf(line, sizeof(line), "%s %s %dC",
+                 g_car.weather.city, g_car.weather.text, g_car.weather.temp);
+        text_draw(x + 116, y + 62, 13, line, t->text);
+
+        if (g_car.weather.tomorrow_text[0] != 0) {
+            snprintf(line, sizeof(line), "明天 %s %d~%dC",
+                     g_car.weather.tomorrow_text,
+                     g_car.weather.tomorrow_low,
+                     g_car.weather.tomorrow_high);
+        } else {
+            snprintf(line, sizeof(line), "今日 %d~%dC",
+                     g_car.weather.low, g_car.weather.high);
+        }
+        text_draw(x + 116, y + 90, 9, line, t->sub);
+        text_draw(x + 116, y + 112, 8, "点此刷新", t->sub);
+    } else {
+        text_draw(x + 116, y + 62, 13, "点击刷新天气", t->sub);
+        text_draw(x + 116, y + 90, 8,
+                  g_car.weather.err[0] ? g_car.weather.err : "等待联网", t->sub);
+    }
+}
+
 static void home_render(void)
 {
     const car_theme_t *t = car_theme();
+    char buf[32];
 
     car_draw_bg();
 
@@ -56,11 +90,19 @@ static void home_render(void)
               "话", "电话", "BLUETOOTH");
     home_card(home_x[4], home_y[4], &g_car.icon_pic, g_car.have_icon_pic,
               "相", "相册", "PHOTO ALBUM");
-    home_card(home_x[5], home_y[5], &g_car.icon_setting, g_car.have_icon_setting,
-              "设", "设置", "SETTINGS");
+    home_weather_card(home_x[5], home_y[5]);
 
     car_draw_status();
-    car_draw_hint("点击卡片进入 · 左右滑动切换页面 · 右下角切换昼夜");
+    car_draw_hint("点击卡片进入 · 天气卡点此刷新 · 右下角切换昼夜");
+
+    ui_card(20, 438, 132, 36, 10, t->card, t->line);
+    if (g_car.voice.valid) {
+        snprintf(buf, sizeof(buf), "语音 灯%s", g_car.voice.on ? "ON" : "OFF");
+    } else {
+        snprintf(buf, sizeof(buf), "语音 灯--");
+    }
+    ui_text_center(86, 449, 10, buf,
+                   g_car.voice.valid ? (g_car.voice.on ? t->ok : t->sub) : t->sub);
 
     ui_card(710, 438, 72, 36, 10, t->card, t->line);
     if (g_car.cfg.night && g_car.have_icon_moon && g_car.icon_moon.pixels != NULL &&
@@ -86,10 +128,25 @@ static void home_touch(const touch_event_t *ev)
         return;
     }
 
+    if (x >= 20 && x < 152 && y >= 438 && y < 474) {
+        if (voice_service_trigger() == 0) {
+            car_draw_hint("录音 3 秒，请说：开灯 / 关灯");
+        } else {
+            voice_service_toggle();
+            car_draw_hint("语音未启用，已手动切换灯");
+        }
+        return;
+    }
+
     for (i = 0; i < 6; i++) {
         if (x >= home_x[i] && x < home_x[i] + HOME_W &&
             y >= home_y[i] && y < home_y[i] + HOME_H) {
-            car_goto(home_target[i]);
+            if (i == 5) {
+                weather_service_refresh();
+                car_draw_hint("正在刷新天气…");
+            } else {
+                car_goto(home_target[i]);
+            }
             return;
         }
     }
@@ -102,46 +159,92 @@ static void home_touch(const touch_event_t *ev)
 static void nav_render(void)
 {
     const car_theme_t *t = car_theme();
+    char buf[256];
     int i;
 
     ui_gradient_v(0, STATUS_H, LCD_WIDTH, 388, t->bg1, t->bg2);
 
     for (i = 0; i < 8; i++) {
-        ui_line(80 + i * 90, 60, 80 + i * 90, 420, t->line, 1);
-        ui_line(20, 70 + i * 45, 780, 70 + i * 45, t->line, 1);
+        ui_line(80 + i * 90, 60, 80 + i * 90, 248, t->line, 1);
+        ui_line(20, 70 + i * 40, 780, 70 + i * 40, t->line, 1);
     }
-    ui_line(20, 430, 300, 60, t->line, 2);
 
-    ui_line(120, 400, 220, 330, t->accent, 6);
-    ui_line(220, 330, 200, 250, t->accent, 6);
-    ui_line(200, 250, 350, 210, t->accent, 6);
-    ui_line(350, 210, 430, 170, t->accent, 6);
-    ui_line(430, 170, 560, 150, t->accent, 6);
+    ui_line(120, 240, 220, 200, t->accent, 5);
+    ui_line(220, 200, 350, 180, t->accent, 5);
+    ui_line(350, 180, 480, 158, t->accent, 5);
+    ui_line(480, 158, 600, 150, t->accent, 5);
 
-    ui_circle(120, 400, 8, t->ok);
-    ui_circle(560, 150, 13, t->danger);
-    ui_circle(560, 150, 5, t->text);
-    ui_triangle(350, 202, 350, 218, 368, 210, t->accent);
+    ui_circle(120, 240, 8, t->ok);
+    ui_circle(600, 150, 12, t->danger);
+    ui_circle(600, 150, 4, t->text);
+    ui_triangle(350, 172, 350, 188, 368, 180, t->accent);
 
-    text_draw(576, 136, 12, "目的地", t->sub);
+    text_draw(650, 56, 10, "示意地图（非真实瓦片）", t->sub);
 
-    ui_card(40, 320, 280, 80, 14, t->card, t->line);
-    text_draw(60, 332, 18, "距目的地 3.2 km", t->text);
-    text_draw(60, 362, 13, "预计 12 分钟 · 路况良好", t->sub);
+    ui_card(24, 258, 752, 104, 14, t->card, t->line);
 
-    ui_card(600, 350, 160, 46, 12, t->accent, t->accent);
-    ui_text_center(680, 360, 18, "结束导航", t->bg1);
+    if (g_car.loc.valid) {
+        snprintf(buf, sizeof(buf), "%s",
+                 g_car.loc.address[0] ? g_car.loc.address : "已定位");
+        text_draw(40, 270, 16, buf, t->text);
+
+        if (g_car.loc.source == 2) {
+            snprintf(buf, sizeof(buf), "%.5f, %.5f · 固定坐标（未接入定位）",
+                     g_car.loc.lat, g_car.loc.lon);
+        } else {
+            snprintf(buf, sizeof(buf), "%.5f, %.5f · ±%dm · GCJ02",
+                     g_car.loc.lat, g_car.loc.lon, g_car.loc.accuracy);
+        }
+        text_draw(40, 298, 11, buf, t->sub);
+
+        {
+            time_t sec = (time_t)(g_car.loc.updated_ms / 1000);
+            struct tm *lt = localtime(&sec);
+            if (lt != NULL) {
+                snprintf(buf, sizeof(buf), "来源 %s · 更新 %02d:%02d:%02d",
+                         loc_source_name(g_car.loc.source),
+                         lt->tm_hour, lt->tm_min, lt->tm_sec);
+            } else {
+                snprintf(buf, sizeof(buf), "来源 %s",
+                         loc_source_name(g_car.loc.source));
+            }
+        }
+        text_draw(40, 322, 10, buf, t->sub);
+    } else {
+        text_draw(40, 270, 16, "未获取到定位", t->text);
+        text_draw(40, 298, 11,
+                  g_car.loc.err[0] ? g_car.loc.err : "等待 WiFi 扫描",
+                  t->sub);
+        text_draw(40, 322, 10, "点“刷新定位”（需要 WiFi 和 AppCode）", t->sub);
+    }
+
+    ui_card(24, 376, 160, 44, 12, t->accent, t->accent);
+    ui_text_center(104, 387, 14, "刷新定位", t->bg1);
+
+    ui_card(616, 376, 160, 44, 12, t->card, t->line);
+    ui_text_center(696, 387, 14, "结束导航", t->text);
 
     car_draw_status();
-    car_draw_hint("导航中 · 点击“结束导航”返回主页 · 左右滑动切页");
+    car_draw_hint("WiFi 定位 · 点“刷新定位” · 左右滑动切页");
 }
 
 static void nav_touch(const touch_event_t *ev)
 {
     if (ev->type != TOUCH_EVT_TAP)
         return;
-    if (ev->x >= 600 && ev->x < 760 && ev->y >= 350 && ev->y < 396)
+
+    if (ev->x >= 24 && ev->x < 184 && ev->y >= 376 && ev->y < 420) {
+        if (loc_service_refresh() == 0) {
+            car_draw_hint("正在刷新定位…");
+        } else {
+            car_draw_hint("60 秒内只能刷新一次，或当前为固定坐标模式");
+        }
+        return;
+    }
+
+    if (ev->x >= 616 && ev->x < 776 && ev->y >= 376 && ev->y < 420) {
         car_goto(CAR_PAGE_HOME);
+    }
 }
 
 /* ================================================================== */
@@ -242,8 +345,8 @@ static void dash_static_render(void)
 
     ui_circle(RPM_CX, RPM_CY, RPM_R - 4, 0x0009121C);
     ui_circle_frame(RPM_CX, RPM_CY, RPM_R, 2, t->line);
-    gauge_ticks(RPM_CX, RPM_CY, RPM_R, 80, 5, 10, 10, 10);
-    ui_text_center(RPM_CX, RPM_CY + 58, 10, "x1000 r/min", t->sub);
+    gauge_ticks(RPM_CX, RPM_CY, RPM_R, 5000, 500, 1000, 1000, 9);
+    ui_text_center(RPM_CX, RPM_CY + 46, 9, "r/min x1000", t->sub);
 
     gear_boxes_static();
 
@@ -265,7 +368,7 @@ static void dash_static_render(void)
         lcd_pixel(x, 424, t->line);
     }
 
-    car_draw_hint("点击表盘开关演示 · 点击挡位换挡 · 左右滑动切页");
+    car_draw_hint("点击表盘切换 真实/演示 · 点击挡位换挡 · 左右滑动切页");
 }
 
 static void draw_turn_arrow(int x, int y, int dir, uint32_t color)
@@ -306,13 +409,22 @@ void car_page_dash_frame(void)
         dash_static_render();
 
     draw_needle(DASH_CX, DASH_CY, DASH_R, 240, g_car.speed, t->accent);
-    draw_needle(RPM_CX, RPM_CY, RPM_R, 80, g_car.rpm / 100, t->danger);
+    draw_needle(RPM_CX, RPM_CY, RPM_R, 5000, g_car.rpm, t->danger);
 
     snprintf(buf, sizeof(buf), "%d", g_car.speed);
     ui_text_center(DASH_CX, 300, 54, buf, t->text);
 
-    snprintf(buf, sizeof(buf), "%.1f", (double)g_car.rpm / 1000.0);
-    ui_text_center(RPM_CX, RPM_CY + 34, 18, buf, t->text);
+    if (g_car.rpm_valid)
+        snprintf(buf, sizeof(buf), "%d", g_car.rpm);
+    else
+        snprintf(buf, sizeof(buf), "--");
+    ui_text_center(RPM_CX, RPM_CY + 20, 22, buf, g_car.rpm_valid ? t->text : t->sub);
+
+    snprintf(buf, sizeof(buf), "%s%s",
+             rpm_source_name(g_car.rpm_s.source),
+             g_car.rpm_s.fault ? " FAULT" : "");
+    ui_text_center(RPM_CX, RPM_CY + 62, 9, buf,
+                   g_car.rpm_s.fault ? t->danger : t->sub);
 
     gear_highlight();
 
@@ -342,7 +454,8 @@ static void dash_touch(const touch_event_t *ev)
         g_car.demo_start = car_now_ms();
         if (!g_car.demo_on) {
             g_car.speed = 0;
-            g_car.rpm = 800;
+            g_car.rpm = 0;
+            g_car.rpm_valid = 0;
             g_car.gear = 0;
         }
         return;
@@ -743,6 +856,10 @@ static void reverse_render(void)
 void car_page_enter(car_page_t page)
 {
     switch (page) {
+    case CAR_PAGE_NAV:
+        loc_service_refresh();
+        break;
+
     case CAR_PAGE_DASH:
         car_load_image(g_car.cfg.dash_bg, &g_car.dash_bg, &g_car.have_dash_bg);
         if (g_car.dash_cache == NULL)
@@ -810,20 +927,55 @@ void car_page_touch(const touch_event_t *ev)
 void car_page_tick(void)
 {
     long long now = car_now_ms();
+    loc_info_t lc;
+
+    loc_service_snapshot(&lc);
+    if (lc.seq != g_car.loc_stamp) {
+        g_car.loc = lc;
+        g_car.loc_stamp = (long long)lc.seq;
+        if (g_car.page == CAR_PAGE_NAV) {
+            nav_render();
+        }
+    }
+
+    {
+        voice_state_t vs;
+        voice_service_snapshot(&vs);
+        if (vs.seq != g_car.voice_stamp) {
+            g_car.voice = vs;
+            g_car.voice_stamp = (long long)vs.seq;
+            if (g_car.page == CAR_PAGE_HOME) {
+                home_render();
+            }
+        }
+    }
 
     if (g_car.page == CAR_PAGE_DASH) {
-        if (g_car.demo_on) {
+        if (g_car.demo_on || g_car.cfg.rpm_source == RPM_SRC_SIM) {
             float t = (float)(now - g_car.demo_start) / 1000.0f;
             g_car.speed = 58 + (int)(54.0f * sinf(t * 0.85f));
             if (g_car.speed < 0) g_car.speed = 0;
             if (g_car.speed > 240) g_car.speed = 240;
-            g_car.rpm = 900 + g_car.speed * 32 + (int)(140.0f * sinf(t * 2.2f));
-            if (g_car.rpm < 700) g_car.rpm = 700;
-            if (g_car.rpm > 6800) g_car.rpm = 6800;
+            g_car.rpm = 1200 + (int)(900.0f * sinf(t * 1.7f));
+            g_car.rpm_valid = 1;
+            g_car.rpm_s.source = RPM_SRC_SIM;
+            g_car.rpm_s.fault = 0;
             g_car.gear = 3;
         } else {
-            g_car.speed = 0;
-            g_car.rpm = 800;
+            rpm_sample_t s;
+            float v;
+
+            rpm_service_snapshot(&s);
+            g_car.rpm_s = s;
+            g_car.rpm = s.valid ? (int)s.rpm : 0;
+            g_car.rpm_valid = s.valid;
+
+            v = s.valid ? ((float)s.rpm * 3.14159265f *
+                           ((float)g_car.cfg.wheel_mm / 1000.0f) * 60.0f / 1000.0f)
+                        : 0.0f;
+            if (v < 0.0f) v = -v;
+            if (v > 240.0f) v = 240.0f;
+            g_car.speed = (int)v;
         }
         car_page_dash_frame();
         return;
@@ -845,7 +997,19 @@ void car_page_tick(void)
     }
 
     if (now - g_car.last_clock >= 1000) {
+        weather_info_t w;
+
         g_car.last_clock = now;
+
+        weather_service_snapshot(&w);
+        if (w.seq != (unsigned int)g_car.weather_stamp) {
+            g_car.weather = w;
+            g_car.weather_stamp = (long long)w.seq;
+            if (g_car.page == CAR_PAGE_HOME) {
+                home_render();
+                return;
+            }
+        }
 
         if (g_car.page == CAR_PAGE_PHONE && g_car.phone_calling) {
             g_car.last_phone = now;

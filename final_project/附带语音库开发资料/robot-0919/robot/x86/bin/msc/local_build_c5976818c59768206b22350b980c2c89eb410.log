@@ -1,0 +1,31 @@
+============================================================
+Time  2012/12/01 12:00:02 800 
+============================================================
+[2012/12/01 12:00:02 803] isr_local  2145 os_type is:  Linux  
+[2012/12/01 12:00:02 806] isr_local  2154 SYS_MSG_LOAD_LOCAL  
+[2012/12/01 12:00:02 810] isr_local  2183 SYS_MSG_REGCB_LOCAL| param0 =  msp_status_cb  
+[2012/12/01 12:00:02 812] isr_local  2242 last gc at  1354334402  
+[2012/12/01 12:00:02 820] isr_local  2183 SYS_MSG_REGCB_LOCAL| param0 =  build_grm_cb  
+[2012/12/01 12:00:02 823] isr_local  2242 last gc at  1354334402  
+[2012/12/01 12:00:02 828] isr_local  2196 ASR_LOCAL_MSG_BUILD_GRM  
+[2012/12/01 12:00:02 830] isr_local  1838 grm_init | params:  engine_type = local, 		asr_res_path = fo|res/asr/common.jet, sample_rate = 16000, 		grm_build_path = res/asr/GrmBuilld,   
+[2012/12/01 12:00:02 832] isr_local  801  engine_type  :  local  
+[2012/12/01 12:00:02 833] isr_local  801  asr_res_path  :  fo|res/asr/common.jet  
+[2012/12/01 12:00:02 835] isr_local  801  sample_rate  :  16000  
+[2012/12/01 12:00:02 841] isr_local  801  grm_build_path  :  res/asr/GrmBuilld  
+[2012/12/01 12:00:02 867] isr_local  998  file count =   1  
+[2012/12/01 12:00:02 873] isr_local  921  file open type is:   fo  
+[2012/12/01 12:00:02 877] isr_local  954  res/asr/common.jet  0  0  
+[2012/12/01 12:00:02 880] isr_local  1016 speech_plus_setting  0  
+[2012/12/01 12:00:02 883] isr_local  1029 2  nil  res/asr/common.jet  0  0  
+[2012/12/01 12:00:02 901] isr_local  1031 res_ver  2  
+[2012/12/01 12:00:02 906] isr_local  1032 res 5  a67ec4631cc3043e4b7fce4a4b7234d9  
+[2012/12/01 12:00:02 909] isr_local  1033 res_new_old_mark  v5pp  
+[2012/12/01 12:00:02 913] isr_local  1034 res_usr_name    
+[2012/12/01 12:00:02 918] isr_local  1035 res_expires  1485072161  
+[2012/12/01 12:00:02 921] isr_local  1036 err  0  
+[2012/12/01 12:00:02 926] isr_local  1052 lgi appid 5  a67ec4631cc3043e4b7fce4a4b7234d9  
+[2012/12/01 12:00:02 931] isr_local  1067 now expires:  1354334402  1485072161  
+[2012/12/01 12:00:03 021] isr_local  1579 proc_retcode_grm | errorcode =  0  
+[2012/12/01 12:00:03 188] isr_local  1956 grammar id:cmd  
+[2012/12/01 12:00:03 193] isr_local  1571 onGrmLocalServiceCb  0  cmd  

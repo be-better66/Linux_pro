@@ -1,0 +1,360 @@
+============================================================
+Time  2012/12/01 12:00:02 212 
+============================================================
+[2012/12/01 12:00:02 218][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST socket_main_0:1:1:0
+[2012/12/01 12:00:02 221][Pxca8][Txc797b700][DBG] MSPTHREAD  MSPThreadP 825  socket_main_0 IDLE
+[2012/12/01 12:00:02 224][Pxca8][Txc797b700][DBG] MSPTHREAD  MSPThreadP 867  socket_main_0 RUN <socket_main_0>
+[2012/12/01 12:00:02 227][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_1:1:1:0
+[2012/12/01 12:00:02 229][Pxca8][Txc6979700][DBG] MSPTHREAD  MSPThreadP 825  l_engine_1 IDLE
+[2012/12/01 12:00:02 231][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_2:1:1:0
+[2012/12/01 12:00:02 233][Pxca8][Txc6979700][DBG] MSPTHREAD  MSPThreadP 867  l_engine_1 RUN <l_engine_1>
+[2012/12/01 12:00:02 235][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 825  l_engine_2 IDLE
+[2012/12/01 12:00:02 238][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:1:1:0
+[2012/12/01 12:00:02 242][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 867  l_engine_2 RUN <l_engine_2>
+[2012/12/01 12:00:02 244][Pxca8][Txc5977700][DBG] MSPTHREAD  MSPThreadP 825  l_engine_3 IDLE
+[2012/12/01 12:00:02 246][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_4:1:1:0
+[2012/12/01 12:00:02 248][Pxca8][Txc5977700][DBG] MSPTHREAD  MSPThreadP 867  l_engine_3 RUN <l_engine_3>
+[2012/12/01 12:00:02 250][Pxca8][Txc5176700][DBG] MSPTHREAD  MSPThreadP 825  l_engine_4 IDLE
+[2012/12/01 12:00:02 252][Pxca8][Txc5176700][DBG] MSPTHREAD  MSPThreadP 867  l_engine_4 RUN <l_engine_4>
+[2012/12/01 12:00:02 276][Pxca8][Txc90a9700][TRC] MSPCMN     msp_cmn.c  1219 MSPLogin(0,0,405253) [in]
+[2012/12/01 12:00:02 278][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 109  lEngine_Start(c8b40bf8,2199bf20,1,) [in]
+[2012/12/01 12:00:02 285][Pxca8][Txc90a9700][INF] LLOADER    lloader.c  327  load lgi
+[2012/12/01 12:00:02 287][Pxca8][Txc90a9700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 291][Pxca8][Txc90a9700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 293][Pxca8][Txc90a9700][PRF] LLOADER    lloader.c  397  load lgi cost 9 (ms)
+[2012/12/01 12:00:02 296][Pxca8][Txc90a9700][DBG] LENGINE    leng_shell 193  env=1c446f0,lgi,lgi_
+[2012/12/01 12:00:02 298][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_4:6:1:1
+[2012/12/01 12:00:02 300][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 264  lEngine_Start() [out] 0
+[2012/12/01 12:00:02 301][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 385  lEngine_SendMessage(1c446f0,1,4,,,) [in]
+[2012/12/01 12:00:02 303][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_4:11:1:0
+[2012/12/01 12:00:02 305][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 561  ENGINE_MSG_LOAD
+[2012/12/01 12:00:02 307][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 209  lEngine_LoadEnv(c8ea13e0,1c446f0) [in]
+[2012/12/01 12:00:02 311][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load ecode
+[2012/12/01 12:00:02 315][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 317][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 319][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load ecode cost 7 (ms)
+[2012/12/01 12:00:02 321][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load config
+[2012/12/01 12:00:02 322][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 324][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 326][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load config cost 5 (ms)
+[2012/12/01 12:00:02 328][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [config:42:use general cloud  ]
+[2012/12/01 12:00:02 330][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load update
+[2012/12/01 12:00:02 332][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 334][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 338][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load update cost 9 (ms)
+[2012/12/01 12:00:02 341][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load transport
+[2012/12/01 12:00:02 342][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 344][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 346][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load transport cost 5 (ms)
+[2012/12/01 12:00:02 351][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load ns
+[2012/12/01 12:00:02 354][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 356][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 358][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load ns cost 6 (ms)
+[2012/12/01 12:00:02 362][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load network
+[2012/12/01 12:00:02 364][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 368][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 371][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load network cost 10 (ms)
+[2012/12/01 12:00:02 376][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 263  precall return 0
+[2012/12/01 12:00:02 378][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 288  [lgi_], ACTIVE
+[2012/12/01 12:00:02 381][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b4042a30,1c446f0) [in]
+[2012/12/01 12:00:02 389][Pxca8][Txc5176700][TRC] LMOD       luac_logge 170  [lgi:623:SYS_MSG_LOAD  ]
+[2012/12/01 12:00:02 390][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load dkjson
+[2012/12/01 12:00:02 393][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 395][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 397][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load dkjson cost 6 (ms)
+[2012/12/01 12:00:02 400][Pxca8][Txc5176700][INF] LLOADER    lloader.c  327  load debug
+[2012/12/01 12:00:02 403][Pxca8][Txc5176700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 405][Pxca8][Txc5176700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 407][Pxca8][Txc5176700][PRF] LLOADER    lloader.c  397  load debug cost 7 (ms)
+[2012/12/01 12:00:02 410][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 412][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 312  [lgi_], loaded
+[2012/12/01 12:00:02 414][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b4042a30,1c446f0) [in]
+[2012/12/01 12:00:02 417][Pxca8][Txc5176700][TRC] LMOD       luac_logge 170  [lgi:645:SYS_MSG_REGCB  msp_status_cb  func(b4015890) ]
+[2012/12/01 12:00:02 419][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 421][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 345  lEngine_LoadEnv() [out] successfully
+[2012/12/01 12:00:02 424][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 567  lgi_, eng = l_engine_4, env = 1c446f0, L = 1c44780
+[2012/12/01 12:00:02 426][Pxca8][Txc5176700][INF] LENGINE    leng_main. 568  l_engine_4 occupancy: 1 (33%)
+[2012/12/01 12:00:02 429][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 535  ENGINE_MSG_RPC_SYNC
+[2012/12/01 12:00:02 431][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 543  [lgi_], stat = 1
+[2012/12/01 12:00:02 433][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(1c460a0,1c446f0) [in]
+[2012/12/01 12:00:02 438][Pxca8][Txc5176700][TRC] LMOD       luac_logge 170  [lgi:286:LGI_MSG_INIT  ]
+[2012/12/01 12:00:02 442][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:293:lgi  lgi_  268436457  1472384011  ]
+[2012/12/01 12:00:02 444][Pxca8][Txc5176700][TRC] MSPCMN     msp_cmn.c  827  statusCbStub(,,param_num = 5)
+[2012/12/01 12:00:02 445][Pxca8][Txc5176700][PRF] LENGINE    leng_main. 189  callc(msp_status_cb) cost 2 ms
+[2012/12/01 12:00:02 452][Pxca8][Txc5176700][TRC] LMOD       luac_logge 170  [lgi:326:lgi params:  appid = 583467f7  ]
+[2012/12/01 12:00:02 457][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:340:auth_time_str=  2012/12/01 12:00:02  ]
+[2012/12/01 12:00:02 461][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:346:auth_appid=  583467f7  ]
+[2012/12/01 12:00:02 465][Pxca8][Txc5176700][TRC] LMOD       luac_logge 170  [lgi:357:token:  nil  ]
+[2012/12/01 12:00:02 469][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:423:msc cver : 5.0.27.1135  ]
+[2012/12/01 12:00:02 472][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:466:ns_enable=  1  ]
+[2012/12/01 12:00:02 473][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:478:prot_ver=1  ]
+[2012/12/01 12:00:02 475][Pxca8][Txc5176700][INF] LMOD       luac_logge 172  [lgi:489:prot_type=tcp  ]
+[2012/12/01 12:00:02 476][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 476][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 428  lEngine_SendMessage() [out] 0
+[2012/12/01 12:00:02 478][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 281  lEngine_Stop(1c446f0) [in]
+[2012/12/01 12:00:02 479][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_4:7:1:1
+[2012/12/01 12:00:02 480][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 582  ENGINE_MSG_UNLOAD
+[2012/12/01 12:00:02 481][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b4014210,1c446f0) [in]
+[2012/12/01 12:00:02 484][Pxca8][Txc5176700][TRC] LMOD       luac_logge 170  [lgi:632:SYS_MSG_UNLOAD  go bg!  ]
+[2012/12/01 12:00:02 484][Pxca8][Txc5176700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 485][Pxca8][Txc5176700][DBG] LENGINE    leng_main. 619  [lgi_] active, go bg!
+[2012/12/01 12:00:02 486][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 340  lEngine_Stop() [out] 0
+[2012/12/01 12:00:02 487][Pxca8][Txc90a9700][TRC] MSPCMN     msp_cmn.c  1388 MSPLogin() [out] 0
+[2012/12/01 12:00:02 490][Pxca8][Txc90a9700][TRC] QISR       qisr.c     913  QISRBuildGrammar(405004,1c46330,328,1c464f0) [in]
+[2012/12/01 12:00:02 491][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 109  lEngine_Start(c8b40c28,2199bee0,1,) [in]
+[2012/12/01 12:00:02 492][Pxca8][Txc90a9700][INF] LLOADER    lloader.c  327  load grm_lex
+[2012/12/01 12:00:02 494][Pxca8][Txc90a9700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 496][Pxca8][Txc90a9700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 497][Pxca8][Txc90a9700][PRF] LLOADER    lloader.c  397  load grm_lex cost 5 (ms)
+[2012/12/01 12:00:02 499][Pxca8][Txc90a9700][DBG] LENGINE    leng_shell 193  env=1c45a20,grm_lex,local_grm
+[2012/12/01 12:00:02 501][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:6:1:1
+[2012/12/01 12:00:02 503][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 561  ENGINE_MSG_LOAD
+[2012/12/01 12:00:02 505][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 209  lEngine_LoadEnv(c8ea13a0,1c45a20) [in]
+[2012/12/01 12:00:02 509][Pxca8][Txc5977700][INF] LLOADER    lloader.c  327  load ecode
+[2012/12/01 12:00:02 511][Pxca8][Txc5977700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 514][Pxca8][Txc5977700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 516][Pxca8][Txc5977700][PRF] LLOADER    lloader.c  397  load ecode cost 7 (ms)
+[2012/12/01 12:00:02 518][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 263  precall return 0
+[2012/12/01 12:00:02 520][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 288  [local_grm], ACTIVE
+[2012/12/01 12:00:02 523][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b0013010,1c45a20) [in]
+[2012/12/01 12:00:02 524][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 264  lEngine_Start() [out] 0
+[2012/12/01 12:00:02 530][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 444  lEngine_RegisterCallBack(1c45a20,c8bae34d,c89ff1e0,0,) [in]
+[2012/12/01 12:00:02 532][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:8:1:0
+[2012/12/01 12:00:02 537][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 481  lEngine_RegisterCallBack() [out] 0
+[2012/12/01 12:00:02 540][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 351  lEngine_PostMessage(1c45a20,1,3,) [in]
+[2012/12/01 12:00:02 542][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:10:1:0
+[2012/12/01 12:00:02 544][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 374  lEngine_PostMessage() [out] 0
+[2012/12/01 12:00:02 546][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 281  lEngine_Stop(1c45a20) [in]
+[2012/12/01 12:00:02 548][Pxca8][Txc90a9700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:7:1:0
+[2012/12/01 12:00:02 555][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:264:SYS_MSG_LOAD  ]
+[2012/12/01 12:00:02 557][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 559][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 312  [local_grm], loaded
+[2012/12/01 12:00:02 560][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b0013ef0,1c45a20) [in]
+[2012/12/01 12:00:02 565][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:281:SYS_MSG_REGCB  ]
+[2012/12/01 12:00:02 567][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 569][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 345  lEngine_LoadEnv() [out] successfully
+[2012/12/01 12:00:02 571][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 567  local_grm, eng = l_engine_3, env = 1c45a20, L = 1c3e470
+[2012/12/01 12:00:02 573][Pxca8][Txc5977700][INF] LENGINE    leng_main. 568  l_engine_3 occupancy: 1 (33%)
+[2012/12/01 12:00:02 575][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 582  ENGINE_MSG_UNLOAD
+[2012/12/01 12:00:02 577][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b0013ef0,1c45a20) [in]
+[2012/12/01 12:00:02 581][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:267:SYS_MSG_UNLOAD  ]
+[2012/12/01 12:00:02 585][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 587][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 619  [local_grm] active, go bg!
+[2012/12/01 12:00:02 589][Pxca8][Txc90a9700][TRC] LENGINE    leng_shell 340  lEngine_Stop() [out] 0
+[2012/12/01 12:00:02 591][Pxca8][Txc90a9700][TRC] QISR       qisr.c     994  QISRBuildGrammar() [out] 0
+[2012/12/01 12:00:02 593][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 686  ENGINE_MSG_REGCB
+[2012/12/01 12:00:02 595][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 711  local_grm (grmMessageCallBackC)
+[2012/12/01 12:00:02 597][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b000e600,1c45a20) [in]
+[2012/12/01 12:00:02 601][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:281:SYS_MSG_REGCB  ]
+[2012/12/01 12:00:02 603][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 605][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 513  ENGINE_MSG_RPC_ASYNC
+[2012/12/01 12:00:02 609][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 521  [local_grm], stat = 1
+[2012/12/01 12:00:02 611][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(1c4df80,1c45a20) [in]
+[2012/12/01 12:00:02 615][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:251:ISR_MSG_BUILDGRAMMAR  ]
+[2012/12/01 12:00:02 619][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:100:grm_type :  bnf  ]
+[2012/12/01 12:00:02 623][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:106:engine_type  :  local  ]
+[2012/12/01 12:00:02 627][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:106:asr_res_path  :  fo|res/asr/common.jet  ]
+[2012/12/01 12:00:02 631][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:106:sample_rate  :  16000  ]
+[2012/12/01 12:00:02 633][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:106:grm_build_path  :  res/asr/GrmBuilld  ]
+[2012/12/01 12:00:02 633][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 109  lEngine_Start(b000a248,b000e868,0,) [in]
+[2012/12/01 12:00:02 640][Pxca8][Txc5977700][INF] LLOADER    lloader.c  327  load isr_local
+[2012/12/01 12:00:02 642][Pxca8][Txc5977700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 645][Pxca8][Txc5977700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 648][Pxca8][Txc5977700][PRF] LLOADER    lloader.c  397  load isr_local cost 7 (ms)
+[2012/12/01 12:00:02 653][Pxca8][Txc5977700][DBG] LENGINE    leng_shell 193  env=b000ec60,isr_local,local_build_c5976818c59768206b22350b980c2c89eb410
+[2012/12/01 12:00:02 654][Pxca8][Txc5977700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_2:6:1:1
+[2012/12/01 12:00:02 656][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 561  ENGINE_MSG_LOAD
+[2012/12/01 12:00:02 658][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 209  lEngine_LoadEnv(c8ea1360,b000ec60) [in]
+[2012/12/01 12:00:02 664][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load ecode
+[2012/12/01 12:00:02 669][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 264  lEngine_Start() [out] 0
+[2012/12/01 12:00:02 671][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 444  lEngine_RegisterCallBack(b000ec60,b000a288,c89e9c30,c5976780,) [in]
+[2012/12/01 12:00:02 673][Pxca8][Txc5977700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_2:8:1:0
+[2012/12/01 12:00:02 675][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 481  lEngine_RegisterCallBack() [out] 0
+[2012/12/01 12:00:02 676][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 351  lEngine_PostMessage(b000ec60,307,2,) [in]
+[2012/12/01 12:00:02 678][Pxca8][Txc5977700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_2:10:1:0
+[2012/12/01 12:00:02 680][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 374  lEngine_PostMessage() [out] 0
+[2012/12/01 12:00:02 681][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 685][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 687][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load ecode cost 22 (ms)
+[2012/12/01 12:00:02 693][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load dkjson
+[2012/12/01 12:00:02 695][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:254:ISR_MSG_BUILDGRAMMAR ret =  0  ]
+[2012/12/01 12:00:02 697][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 699][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 700][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 702][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load dkjson cost 9 (ms)
+[2012/12/01 12:00:02 704][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load debug
+[2012/12/01 12:00:02 706][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 708][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 710][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load debug cost 6 (ms)
+[2012/12/01 12:00:02 714][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load auth
+[2012/12/01 12:00:02 716][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 718][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 720][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load auth cost 6 (ms)
+[2012/12/01 12:00:02 727][Pxca8][Txc6178700][TRC] LENGINE    luac_auth. 106  luac_loadluacAuth enter
+[2012/12/01 12:00:02 729][Pxca8][Txc6178700][TRC] LENGINE    luac_auth. 91   luac_openluacAuth enter
+[2012/12/01 12:00:02 731][Pxca8][Txc6178700][TRC] LENGINE    luac_auth. 99   luac_openluacAuth leave
+[2012/12/01 12:00:02 733][Pxca8][Txc6178700][TRC] LENGINE    luac_auth. 109  luac_loadluacAuth leave
+[2012/12/01 12:00:02 735][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load config
+[2012/12/01 12:00:02 737][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 739][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 744][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load config cost 9 (ms)
+[2012/12/01 12:00:02 746][Pxca8][Txc6178700][INF] LMOD       luac_logge 172  [config:42:use general cloud  ]
+[2012/12/01 12:00:02 749][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load update
+[2012/12/01 12:00:02 751][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 753][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 755][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load update cost 6 (ms)
+[2012/12/01 12:00:02 757][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load transport
+[2012/12/01 12:00:02 759][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 760][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 762][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load transport cost 5 (ms)
+[2012/12/01 12:00:02 767][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load ns
+[2012/12/01 12:00:02 769][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 771][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 773][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load ns cost 6 (ms)
+[2012/12/01 12:00:02 777][Pxca8][Txc6178700][INF] LLOADER    lloader.c  327  load network
+[2012/12/01 12:00:02 779][Pxca8][Txc6178700][INF] LLOADER    lloader.c  339  a intalled entry
+[2012/12/01 12:00:02 781][Pxca8][Txc6178700][INF] LLOADER    lloader.c  365  from rom
+[2012/12/01 12:00:02 783][Pxca8][Txc6178700][PRF] LLOADER    lloader.c  397  load network cost 6 (ms)
+[2012/12/01 12:00:02 787][Pxca8][Txc6178700][TRC] LENGINE    luac_auth. 118  luac_auth_new enter
+[2012/12/01 12:00:02 789][Pxca8][Txc6178700][TRC] LENGINE    luac_auth. 126  luac_auth_new leave
+[2012/12/01 12:00:02 791][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 263  precall return 0
+[2012/12/01 12:00:02 796][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 288  [local_build_c5976818c59768206b22350b980c2c89eb410], ACTIVE
+[2012/12/01 12:00:02 798][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(bc078610,b000ec60) [in]
+[2012/12/01 12:00:02 805][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:2145:os_type is:  Linux  ]
+[2012/12/01 12:00:02 807][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:2154:SYS_MSG_LOAD_LOCAL  ]
+[2012/12/01 12:00:02 808][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 809][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 312  [local_build_c5976818c59768206b22350b980c2c89eb410], loaded
+[2012/12/01 12:00:02 809][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(bc03e350,b000ec60) [in]
+[2012/12/01 12:00:02 811][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:2183:SYS_MSG_REGCB_LOCAL| param0 =  msp_status_cb  ]
+[2012/12/01 12:00:02 813][Pxca8][Txc6178700][INF] LMOD       luac_logge 172  [isr_local:2242:last gc at  1354334402  ]
+[2012/12/01 12:00:02 814][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 815][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 345  lEngine_LoadEnv() [out] successfully
+[2012/12/01 12:00:02 816][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 567  local_build_c5976818c59768206b22350b980c2c89eb410, eng = l_engine_2, env = b000ec60, L = b000ed70
+[2012/12/01 12:00:02 817][Pxca8][Txc6178700][INF] LENGINE    leng_main. 568  l_engine_2 occupancy: 1 (33%)
+[2012/12/01 12:00:02 817][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 686  ENGINE_MSG_REGCB
+[2012/12/01 12:00:02 818][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 711  local_build_c5976818c59768206b22350b980c2c89eb410 (build_grm_cb)
+[2012/12/01 12:00:02 819][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(bc03e4d0,b000ec60) [in]
+[2012/12/01 12:00:02 821][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:2183:SYS_MSG_REGCB_LOCAL| param0 =  build_grm_cb  ]
+[2012/12/01 12:00:02 824][Pxca8][Txc6178700][INF] LMOD       luac_logge 172  [isr_local:2242:last gc at  1354334402  ]
+[2012/12/01 12:00:02 825][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:02 825][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 513  ENGINE_MSG_RPC_ASYNC
+[2012/12/01 12:00:02 826][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 521  [local_build_c5976818c59768206b22350b980c2c89eb410], stat = 1
+[2012/12/01 12:00:02 827][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(b0019b80,b000ec60) [in]
+[2012/12/01 12:00:02 829][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:2196:ASR_LOCAL_MSG_BUILD_GRM  ]
+[2012/12/01 12:00:02 830][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1838:grm_init | params:  engine_type = local, 		asr_res_path = fo|res/asr/common.jet, sample_rate = 16000, 		grm_build_path = res/asr/GrmBuilld,   ]
+[2012/12/01 12:00:02 833][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:801:engine_type  :  local  ]
+[2012/12/01 12:00:02 834][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:801:asr_res_path  :  fo|res/asr/common.jet  ]
+[2012/12/01 12:00:02 839][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:801:sample_rate  :  16000  ]
+[2012/12/01 12:00:02 842][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:801:grm_build_path  :  res/asr/GrmBuilld  ]
+[2012/12/01 12:00:02 845][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   668  Grm_New(bc03ef28, 2, bc03f008, c61777fc) [in]
+[2012/12/01 12:00:02 847][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   692  temp path is res/asr/GrmBuilld/temp/
+[2012/12/01 12:00:02 858][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST grmWorker_build:1:1:0
+[2012/12/01 12:00:02 860][Pxca8][Txc4874700][DBG] MSPTHREAD  MSPThreadP 825  grmWorker_build IDLE
+[2012/12/01 12:00:02 863][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   740  Grm_New(bc03f100, 0) [out]
+[2012/12/01 12:00:02 868][Pxca8][Txc4874700][DBG] MSPTHREAD  MSPThreadP 867  grmWorker_build RUN <grmWorker_build>
+[2012/12/01 12:00:02 871][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:998:file count =   1  ]
+[2012/12/01 12:00:02 875][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:921:file open type is:   fo  ]
+[2012/12/01 12:00:02 878][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:954:res/asr/common.jet  0  0  ]
+[2012/12/01 12:00:02 882][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1016:speech_plus_setting  0  ]
+[2012/12/01 12:00:02 885][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1029:2  nil  res/asr/common.jet  0  0  ]
+[2012/12/01 12:00:02 887][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   123  Esr_ResCheck(2, c6177750) [in]
+[2012/12/01 12:00:02 892][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   124  Esr_ResCheck(2, bc040b08, 0, 0) [in]
+[2012/12/01 12:00:02 899][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   200  Esr_ResCheck( 0) [out]
+[2012/12/01 12:00:02 904][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1031:res_ver  2  ]
+[2012/12/01 12:00:02 908][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1032:res 5  a67ec4631cc3043e4b7fce4a4b7234d9  ]
+[2012/12/01 12:00:02 911][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1033:res_new_old_mark  v5pp  ]
+[2012/12/01 12:00:02 915][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1034:res_usr_name    ]
+[2012/12/01 12:00:02 920][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1035:res_expires  1485072161  ]
+[2012/12/01 12:00:02 924][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1036:err  0  ]
+[2012/12/01 12:00:02 928][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1052:lgi appid 5  a67ec4631cc3043e4b7fce4a4b7234d9  ]
+[2012/12/01 12:00:02 935][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1067:now expires:  1354334402  1485072161  ]
+[2012/12/01 12:00:02 940][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   1749 GetResFileInfoList_FO(bc03f100, bc040b08, 256, 0)
+[2012/12/01 12:00:02 942][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   1627 GetResPathInfo [in]
+[2012/12/01 12:00:02 945][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   1485 ParseHeaderInfo() [in]
+[2012/12/01 12:00:02 947][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   1606 ParseHeaderInfo() [out]
+[2012/12/01 12:00:02 949][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   1735 GetResPathInfo(ret=0) [out]
+[2012/12/01 12:00:02 952][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   1788 GetResFileInfoList_FO(0)[out]
+[2012/12/01 12:00:02 953][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   751  Grm_Create(bc03f100, 160, bc009388) [in]
+[2012/12/01 12:00:02 955][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST grmWorker_build:5:1:1
+[2012/12/01 12:00:02 956][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   791  Grm_Create(0) [out]
+[2012/12/01 12:00:02 966][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:grm.irf
+[2012/12/01 12:00:02 969][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1880 GetResFileInfo(bc03f100, grm.irf, c487341c)[in]
+[2012/12/01 12:00:02 971][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1901 GetResFileInfo | File[grm.irf] Found!
+[2012/12/01 12:00:02 973][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1941 GetResFileInfo(0)[out]
+[2012/12/01 12:00:02 975][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1975 CBOpenFile | res_file_info=a80011c0
+[2012/12/01 12:00:02 977][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1982 CBOpenFile | type=2
+[2012/12/01 12:00:02 979][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1985 CBOpenFile | ESR_FILE_OP_TYPE_FO : resource file name=res/asr/common.jet
+[2012/12/01 12:00:02 981][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   835  Grm_BnfParser(bc03f100, bc040d68, 328) [in]
+[2012/12/01 12:00:02 985][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST grmWorker_build:6:1:0
+[2012/12/01 12:00:02 993][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   875  Grm_BnfParser(0) [out]
+[2012/12/01 12:00:02 996][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   885  Grm_BuildNetwork(bc03f100, 0, 160) [in]
+[2012/12/01 12:00:02 999][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST grmWorker_build:7:1:0
+[2012/12/01 12:00:03 001][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:ivTable.irf
+[2012/12/01 12:00:03 003][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1880 GetResFileInfo(bc03f100, ivTable.irf, c487352c)[in]
+[2012/12/01 12:00:03 005][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1901 GetResFileInfo | File[ivTable.irf] Found!
+[2012/12/01 12:00:03 007][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1941 GetResFileInfo(0)[out]
+[2012/12/01 12:00:03 009][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1975 CBOpenFile | res_file_info=a8004200
+[2012/12/01 12:00:03 012][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1982 CBOpenFile | type=2
+[2012/12/01 12:00:03 016][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1985 CBOpenFile | ESR_FILE_OP_TYPE_FO : resource file name=res/asr/common.jet
+[2012/12/01 12:00:03 018][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   920  Grm_BuildNetwork(0) [out]
+[2012/12/01 12:00:03 025][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1579:proc_retcode_grm | errorcode =  0  ]
+[2012/12/01 12:00:03 029][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:03 031][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:grm.irf
+[2012/12/01 12:00:03 033][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1880 GetResFileInfo(bc03f100, grm.irf, c487336c)[in]
+[2012/12/01 12:00:03 036][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1901 GetResFileInfo | File[grm.irf] Found!
+[2012/12/01 12:00:03 038][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1941 GetResFileInfo(0)[out]
+[2012/12/01 12:00:03 040][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1975 CBOpenFile | res_file_info=a8004ae0
+[2012/12/01 12:00:03 046][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1982 CBOpenFile | type=2
+[2012/12/01 12:00:03 048][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1985 CBOpenFile | ESR_FILE_OP_TYPE_FO : resource file name=res/asr/common.jet
+[2012/12/01 12:00:03 052][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:bzvskdaa.d
+[2012/12/01 12:00:03 081][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:yzwxomga.d
+[2012/12/01 12:00:03 102][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:uikawbda.d
+[2012/12/01 12:00:03 107][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:cmd.g
+[2012/12/01 12:00:03 117][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:cmd.g
+[2012/12/01 12:00:03 133][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:cmd.g
+[2012/12/01 12:00:03 139][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:ivHmmRes_16K.irf
+[2012/12/01 12:00:03 143][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1880 GetResFileInfo(bc03f100, ivHmmRes_16K.irf, c487318c)[in]
+[2012/12/01 12:00:03 145][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1901 GetResFileInfo | File[ivHmmRes_16K.irf] Found!
+[2012/12/01 12:00:03 146][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1941 GetResFileInfo(0)[out]
+[2012/12/01 12:00:03 148][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1975 CBOpenFile | res_file_info=a80043a0
+[2012/12/01 12:00:03 149][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1982 CBOpenFile | type=2
+[2012/12/01 12:00:03 150][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1985 CBOpenFile | ESR_FILE_OP_TYPE_FO : resource file name=res/asr/common.jet
+[2012/12/01 12:00:03 172][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   1088 CBOpenFile: open file name:cmd_16K
+[2012/12/01 12:00:03 181][Pxca8][Txc4874700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_2:10:1:1
+[2012/12/01 12:00:03 183][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 513  ENGINE_MSG_RPC_ASYNC
+[2012/12/01 12:00:03 185][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 521  [local_build_c5976818c59768206b22350b980c2c89eb410], stat = 1
+[2012/12/01 12:00:03 186][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(a8004b30,b000ec60) [in]
+[2012/12/01 12:00:03 190][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1956:grammar id:cmd  ]
+[2012/12/01 12:00:03 195][Pxca8][Txc6178700][TRC] LMOD       luac_logge 170  [isr_local:1571:onGrmLocalServiceCb  0  cmd  ]
+[2012/12/01 12:00:03 197][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:10:1:1
+[2012/12/01 12:00:03 199][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 513  ENGINE_MSG_RPC_ASYNC
+[2012/12/01 12:00:03 200][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 521  [local_grm], stat = 1
+[2012/12/01 12:00:03 201][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 413  luacRPCFuncProto_Invoke(bc040ed0,1c45a20) [in]
+[2012/12/01 12:00:03 204][Pxca8][Txc6178700][PRF] LENGINE    leng_main. 189  callc(build_grm_cb) cost 1 ms
+[2012/12/01 12:00:03 206][Pxca8][Txc5977700][TRC] LMOD       luac_logge 170  [grm_lex:71:0  cmd  ]
+[2012/12/01 12:00:03 207][Pxca8][Txc5977700][TRC] QISR       qisr.c     860  grmMessageCallBackC| enter
+[2012/12/01 12:00:03 209][Pxca8][Txc5977700][TRC] QISR       qisr.c     891  grmMessageCallBackC| leave
+[2012/12/01 12:00:03 211][Pxca8][Txc5977700][PRF] LENGINE    leng_main. 189  callc(grmMessageCallBackC) cost 4 ms
+[2012/12/01 12:00:03 213][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 512  lEngine_Exit(1c45a20) [in]
+[2012/12/01 12:00:03 215][Pxca8][Txc5977700][DBG] LENGINE    leng_shell 516  [local_grm] dying...
+[2012/12/01 12:00:03 216][Pxca8][Txc5977700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_3:9:1:0
+[2012/12/01 12:00:03 218][Pxca8][Txc5977700][TRC] LENGINE    leng_shell 549  lEngine_Exit() [out] 0
+[2012/12/01 12:00:03 220][Pxca8][Txc5977700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:03 224][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 647  ENGINE_MSG_STOP
+[2012/12/01 12:00:03 226][Pxca8][Txc5977700][DBG] LENGINE    leng_main. 667  [local_grm] bg, unload directly!
+[2012/12/01 12:00:03 228][Pxca8][Txc5977700][INF] LENGINE    leng_main. 672  l_engine_3 occupancy: 0 (0%)
+[2012/12/01 12:00:03 230][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   799  Grm_Destroy(bc03f100) [in]
+[2012/12/01 12:00:03 233][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST grmWorker_build:11:1:1
+[2012/12/01 12:00:03 237][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST grmWorker_build:2:1:0
+[2012/12/01 12:00:03 239][Pxca8][Txc4874700][TRC] LENGINE    aitalk.c   2173 AITALK GRM_WORKER EXIT
+[2012/12/01 12:00:03 241][Pxca8][Txc4874700][DBG] MSPTHREAD  MSPThreadP 871  grmWorker_build END <grmWorker_build>
+[2012/12/01 12:00:03 243][Pxca8][Txc4874700][DBG] MSPTHREAD  MSPThreadP 894  grmWorker_build IDLE
+[2012/12/01 12:00:03 245][Pxca8][Txc6178700][TRC] LENGINE    aitalk.c   824  Grm_Destroy(bc03f100, 0) [out]
+[2012/12/01 12:00:03 248][Pxca8][Txc6178700][TRC] LENGINE    leng_shell 512  lEngine_Exit(b000ec60) [in]
+[2012/12/01 12:00:03 250][Pxca8][Txc6178700][DBG] LENGINE    leng_shell 516  [local_build_c5976818c59768206b22350b980c2c89eb410] dying...
+[2012/12/01 12:00:03 252][Pxca8][Txc6178700][DBG] MSPTHREAD  MSPThreadP 733  POST l_engine_2:9:1:0
+[2012/12/01 12:00:03 254][Pxca8][Txc6178700][TRC] LENGINE    leng_shell 549  lEngine_Exit() [out] 0
+[2012/12/01 12:00:03 255][Pxca8][Txc6178700][DBG] LENGINE    leng_rpc.c 527  luacRPCFuncProto_Invoke() [out] ret = 0
+[2012/12/01 12:00:03 258][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 647  ENGINE_MSG_STOP
+[2012/12/01 12:00:03 260][Pxca8][Txc6178700][DBG] LENGINE    leng_main. 667  [local_build_c5976818c59768206b22350b980c2c89eb410] bg, unload directly!
+[2012/12/01 12:00:03 262][Pxca8][Txc6178700][INF] LENGINE    leng_main. 672  l_engine_2 occupancy: 0 (0%)

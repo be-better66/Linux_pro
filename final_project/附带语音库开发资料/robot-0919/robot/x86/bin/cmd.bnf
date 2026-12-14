@@ -1,0 +1,9 @@
+#BNF+IAT 1.0 UTF-8;
+
+!grammar cmd;
+!slot <cmd>;
+!start <cmdstart>;
+
+<cmdstart>:<cmd>;
+
+<cmd>:打开图库!id(3)|你好!id(2)|再见!id(999)|打开空调!id(1)|打开近光灯!id(40)|打开远光灯!id(41)|打开雾灯!id(42)|打开双闪!id(43)|天外来物!id(44)|开灯!id(50)|关灯!id(51)|打开灯!id(50)|关闭灯!id(51);

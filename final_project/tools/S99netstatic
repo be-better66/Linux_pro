@@ -1,0 +1,14 @@
+#!/bin/sh
+# GEC6818 固定 IP：Windows ICS 共享网段
+case "$1" in
+    start)
+        ifconfig eth0 192.168.137.62 netmask 255.255.255.0 up
+        route add default gw 192.168.137.1 2>/dev/null
+        echo "nameserver 192.168.137.1" > /etc/resolv.conf
+        echo "static eth0 192.168.137.62"
+        ;;
+    stop)
+        ifconfig eth0 0.0.0.0 2>/dev/null
+        ;;
+esac
+exit 0

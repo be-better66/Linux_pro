@@ -6,6 +6,7 @@
 #include "touch.h"
 #include "car_photo.h"
 #include "log.h"
+#include "time_sync.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -339,9 +340,114 @@ int car_run(void)
              g_car.cfg.night ? "夜间" : "白天",
              g_car.cfg.volume);
 
+    {
+        rpm_config_t rcfg;
+        rcfg.source      = (rpm_src_t)g_car.cfg.rpm_source;
+        rcfg.serial_port = g_car.cfg.rpm_serial;
+        rcfg.file_path   = g_car.cfg.rpm_file;
+        rcfg.target_rpm  = g_car.cfg.rpm_target;
+        if (rpm_service_start(&rcfg) < 0)
+            log_warn("[car] 转速服务启动失败");
+        else
+            atexit(rpm_service_stop);
+    }
+
+    {
+        weather_config_t wcfg;
+        memset(&wcfg, 0, sizeof(wcfg));
+        wcfg.enable      = g_car.cfg.weather_enable;
+        wcfg.refresh_min = g_car.cfg.weather_refresh_min;
+        snprintf(wcfg.city, sizeof(wcfg.city), "%s", g_car.cfg.weather_city);
+        snprintf(wcfg.key, sizeof(wcfg.key), "%s", g_car.cfg.weather_key);
+        snprintf(wcfg.cache_path, sizeof(wcfg.cache_path), "%s",
+                 g_car.cfg.weather_cache);
+        if (weather_service_start(&wcfg) < 0)
+            log_warn("[car] 天气服务启动失败");
+        else
+            atexit(weather_service_stop);
+    }
+
+    {
+        loc_config_t lcfg;
+        memset(&lcfg, 0, sizeof(lcfg));
+        lcfg.enable           = g_car.cfg.loc_enable;
+        lcfg.use_api          = g_car.cfg.loc_use_api;
+        lcfg.use_bridge       = g_car.cfg.loc_use_bridge;
+        lcfg.fixed_lat        = g_car.cfg.loc_fixed_lat;
+        lcfg.fixed_lon        = g_car.cfg.loc_fixed_lon;
+        lcfg.min_interval_sec = g_car.cfg.loc_min_interval;
+        snprintf(lcfg.gateway, sizeof(lcfg.gateway), "%s", g_car.cfg.loc_gateway);
+        snprintf(lcfg.appcode, sizeof(lcfg.appcode), "%s", g_car.cfg.loc_appcode);
+        snprintf(lcfg.imei, sizeof(lcfg.imei), "%s", g_car.cfg.loc_imei);
+        snprintf(lcfg.wifi_iface, sizeof(lcfg.wifi_iface), "%s",
+                 g_car.cfg.loc_wifi_iface);
+        snprintf(lcfg.bridge_host, sizeof(lcfg.bridge_host), "%s",
+                 g_car.cfg.loc_bridge_host);
+        lcfg.bridge_port = g_car.cfg.loc_bridge_port;
+        snprintf(lcfg.bridge_path, sizeof(lcfg.bridge_path), "%s",
+                 g_car.cfg.loc_bridge_path);
+        snprintf(lcfg.cache_path, sizeof(lcfg.cache_path), "%s",
+                 g_car.cfg.loc_cache);
+        if (loc_service_start(&lcfg) < 0)
+            log_warn("[car] 定位服务启动失败");
+        else
+            atexit(loc_service_stop);
+    }
+
+    {
+        voice_config_t vcfg;
+        memset(&vcfg, 0, sizeof(vcfg));
+        vcfg.enable      = g_car.cfg.voice_enable;
+        vcfg.source      = g_car.cfg.voice_source;
+        vcfg.udp_port    = g_car.cfg.voice_udp_port;
+        vcfg.serial_baud = g_car.cfg.voice_serial_baud;
+        vcfg.led_num     = g_car.cfg.voice_led_num;
+        vcfg.msc_port    = g_car.cfg.voice_msc_port;
+        vcfg.msc_id_on   = g_car.cfg.voice_msc_id_on;
+        vcfg.msc_id_off  = g_car.cfg.voice_msc_id_off;
+        snprintf(vcfg.serial_port, sizeof(vcfg.serial_port), "%s",
+                 g_car.cfg.voice_serial);
+        snprintf(vcfg.file_path, sizeof(vcfg.file_path), "%s",
+                 g_car.cfg.voice_file);
+        snprintf(vcfg.led_dev, sizeof(vcfg.led_dev), "%s",
+                 g_car.cfg.voice_led_dev);
+        snprintf(vcfg.msc_ip, sizeof(vcfg.msc_ip), "%s",
+                 g_car.cfg.voice_msc_ip);
+        snprintf(vcfg.arecord_cmd, sizeof(vcfg.arecord_cmd), "%s",
+                 g_car.cfg.voice_arecord_cmd);
+        snprintf(vcfg.native_pcm, sizeof(vcfg.native_pcm), "%s",
+                 g_car.cfg.voice_native_pcm);
+        snprintf(vcfg.msc_pcm, sizeof(vcfg.msc_pcm), "%s",
+                 g_car.cfg.voice_msc_pcm);
+        if (voice_service_start(&vcfg) < 0)
+            log_warn("[car] 语音灯服务启动失败");
+        else
+            atexit(voice_service_stop);
+    }
+
+    {
+        time_sync_config_t tcfg;
+        memset(&tcfg, 0, sizeof(tcfg));
+        tcfg.enable       = g_car.cfg.time_enable;
+        tcfg.interval_sec = g_car.cfg.time_interval_sec;
+        snprintf(tcfg.gateway, sizeof(tcfg.gateway), "%s",
+                 g_car.cfg.time_gateway);
+        snprintf(tcfg.path, sizeof(tcfg.path), "%s",
+                 g_car.cfg.time_path);
+        snprintf(tcfg.appcode, sizeof(tcfg.appcode), "%s",
+                 g_car.cfg.time_appcode);
+        if (time_sync_start(&tcfg) < 0) {
+            log_warn("[car] 北京时间校时服务启动失败");
+        } else {
+            atexit(time_sync_stop);
+        }
+    }
+
     g_car.page = CAR_PAGE_HOME;
     g_car.speed = 0;
-    g_car.rpm = 800;
+    g_car.rpm = 0;
+    g_car.rpm_valid = 0;
+    memset(&g_car.rpm_s, 0, sizeof(g_car.rpm_s));
     g_car.gear = 0;
     g_car.turn = 0;
     g_car.demo_on = g_car.cfg.demo;

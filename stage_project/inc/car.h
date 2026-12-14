@@ -6,6 +6,10 @@
 #include "bmp.h"
 #include "touch.h"
 #include "mp3.h"
+#include "rpm_service.h"
+#include "weather_service.h"
+#include "loc_service.h"
+#include "voice_service.h"
 
 #define CAR_MAX_SONGS 8
 #define CAR_PATH_LEN  256
@@ -44,6 +48,54 @@ typedef struct {
     int audio;            /* 0 = 纯模拟，1 = 调用 madplay 出声 */
     int page_anim;        /* 1 = 页面滑动转场，0 = 直接切换（默认，避免闪屏） */
 
+    int rpm_source;       /* rpm_src_t: 0 sim, 1 file, 2 serial */
+    char rpm_serial[CAR_PATH_LEN];
+    char rpm_file[CAR_PATH_LEN];
+    double rpm_target;    /* 目标转速，0 = 不转 */
+    int wheel_mm;         /* 轮径，用于把 rpm 换算成 km/h */
+
+    int  weather_enable;
+    char weather_city[64];
+    int  weather_refresh_min;
+    char weather_cache[CAR_PATH_LEN];
+    char weather_key[128];
+    char loc_appcode[128];
+    char loc_gateway[128];
+    int  time_enable;
+    int  time_interval_sec;
+    char time_gateway[64];
+    char time_path[128];
+    char time_appcode[64];
+
+    int  loc_enable;
+    int  loc_use_api;
+    int  loc_use_bridge;
+    char loc_imei[32];
+    char loc_wifi_iface[32];
+    char loc_bridge_host[64];
+    int  loc_bridge_port;
+    char loc_bridge_path[64];
+    double loc_fixed_lat;
+    double loc_fixed_lon;
+    int  loc_min_interval;
+    char loc_cache[CAR_PATH_LEN];
+
+    int  voice_enable;
+    int  voice_source;      /* 0 off, 1 udp, 2 serial, 3 file */
+    int  voice_udp_port;
+    char voice_serial[64];
+    int  voice_serial_baud;
+    char voice_file[128];
+    char voice_led_dev[64];
+    int  voice_led_num;
+    char voice_msc_ip[64];
+    int  voice_msc_port;
+    int  voice_msc_id_on;
+    int  voice_msc_id_off;
+    char voice_arecord_cmd[256];
+    char voice_native_pcm[128];
+    char voice_msc_pcm[128];
+
     char font[CAR_PATH_LEN];
     char logo[CAR_PATH_LEN];
     char bg_day[CAR_PATH_LEN];
@@ -78,6 +130,14 @@ typedef struct {
     int turn;               /* 0 off, 1 left, 2 right, 3 hazard */
     int demo_on;
     int brightness;
+    int rpm_valid;          /* 仪表转速是否有效 */
+    rpm_sample_t rpm_s;     /* rpm_service 快照 */
+    weather_info_t weather; /* 天气快照 */
+    long long weather_stamp;
+    loc_info_t loc;         /* 定位快照 */
+    long long loc_stamp;
+    voice_state_t voice;    /* 语音灯快照 */
+    long long voice_stamp;
 
     int music_index;
     int music_playing;

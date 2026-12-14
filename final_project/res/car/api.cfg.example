@@ -1,0 +1,21 @@
+# ============================================================
+#  GEC6818 智能座舱：云端接口密钥（示例）
+#
+#  用法：
+#     cp res/car/api.cfg.example res/car/api.cfg
+#     chmod 600 res/car/api.cfg
+#     把下面的占位符换成你自己的 Key
+#
+#  注意：
+#    - 本文件（api.cfg.example）会提交到仓库，**不要**填真实 Key；
+#    - api.cfg 已加入 .gitignore，不会提交；
+#    - 部署到板子时 api.cfg 和 carmode 一起拷过去。
+# ============================================================
+
+# 心知天气（免费版即可）
+weather_key=YOUR_SENIVERSE_KEY
+
+
+# 阿里云市场「聚美智数 智能硬件定位」AppCode 和商品网关域名
+loc_appcode=YOUR_ALIYUN_APPCODE
+loc_gateway=xxxx.market.alicloudapi.com

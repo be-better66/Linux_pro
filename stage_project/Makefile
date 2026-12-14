@@ -18,10 +18,11 @@ BUILD_DIR := out
 SRC_DIR   := src
 INC_DIR   := inc
 LOG_DIR   := log
+JSON_DIR  := third_party/cJSON
 TARGET    := carmode
 
 CFLAGS   ?= -Wall -Wextra -O2 -std=gnu99
-CPPFLAGS += -I$(INC_DIR) -I$(LOG_DIR)
+CPPFLAGS += -I$(INC_DIR) -I$(LOG_DIR) -I$(JSON_DIR)
 LDLIBS   += -lm -lpthread
 
 STATIC ?= 0
@@ -35,13 +36,14 @@ PACK_TMP    := /tmp/carmode_pkg
 SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/obj/%.o,$(SRCS))
 LOG_OBJ := $(BUILD_DIR)/obj/log.o
+JSON_OBJ := $(BUILD_DIR)/obj/cJSON.o
 BIN  := $(BUILD_DIR)/$(TARGET)
 
 .PHONY: all clean distclean pack deploy help
 
 all: $(BIN)
 
-$(BIN): $(OBJS) $(LOG_OBJ)
+$(BIN): $(OBJS) $(LOG_OBJ) $(JSON_OBJ)
 	@mkdir -p $(dir $@)
 	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
 	@echo "[OK] $(BIN)"
@@ -54,15 +56,21 @@ $(LOG_OBJ): $(LOG_DIR)/log.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
 
+$(JSON_OBJ): $(JSON_DIR)/cJSON.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@
+
 # 第三方字库引擎关闭告警
 $(BUILD_DIR)/obj/truetype.o: CFLAGS += -w
 
--include $(OBJS:.o=.d) $(LOG_OBJ:.o=.d)
+-include $(OBJS:.o=.d) $(LOG_OBJ:.o=.d) $(JSON_OBJ:.o=.d)
 
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD_DIR)/obj
+	rm -f $(BIN) $(BUILD_DIR)/carmode.tar.gz
 
 distclean: clean
+	@echo "如需清空 out/，请手动执行：sudo rm -rf out"
 
 # 在 /mnt/hgfs 共享目录下，tar 直接读 res 容易报
 # "file changed as we read it"，所以先暂存到 /tmp 再打包。
